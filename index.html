@@ -181,6 +181,9 @@ html[data-theme="light"] .pcard .stage img{filter:drop-shadow(0 24px 30px rgba(0
 .chip:hover{border-color:var(--line2);color:var(--fg)}
 .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:26px}
+.sortrow{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.sortlbl{font-size:12.5px;color:var(--fg2);letter-spacing:.02em}
+.sortrow .select{height:40px}
 .select{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);
   padding:0 14px;font-size:13px;font-family:inherit;cursor:pointer}
 /* split feature */
@@ -666,11 +669,12 @@ function shop(){
   </section>
   <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div class="toolbar">
-        <div class="chips" id="shopChips">
+      <div class="chips" id="shopChips" style="margin-bottom:18px">
           ${[['all','الكل'],['pro','Pro'],['duo','Duo'],['standard','القياسية']].map(([k,l]) =>
             `<button class="chip ${shopFilter===k?'on':''}" data-f="${k}">${l}</button>`).join('')}
-        </div>
+      </div>
+      <div class="sortrow">
+        <span class="sortlbl">ترتيب حسب</span>
         <select class="select" id="shopSort">
           <option value="featured" ${shopSort==='featured'?'selected':''}>الترتيب: مميز</option>
           <option value="low" ${shopSort==='low'?'selected':''}>الأرخص أولاً</option>
