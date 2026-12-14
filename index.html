@@ -64,6 +64,8 @@ h3{font-size:clamp(19px,3.4vw,24px);font-weight:700}
 .btn.sm{height:42px;padding:0 18px;font-size:13.5px}
 .btn.block{width:100%}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn svg,.pill svg,button svg{width:16px;height:16px;flex:none;display:block}
+.btn.ghost svg,.btn.sm svg{width:15px;height:15px}
 /* nav */
 .nav{position:fixed;top:0;inset-inline:0;z-index:70;height:64px;display:flex;align-items:center;
   backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
@@ -303,6 +305,13 @@ table.cmp td:first-child{color:var(--muted);font-size:12.5px;white-space:nowrap}
 table.cmp tr:last-child td{border-bottom:0}
 table.cmp img{height:96px;width:auto;margin-bottom:10px}
 table.cmp .cn{font-weight:700;font-size:14px}
+@media(max-width:720px){
+  table.cmp{min-width:0;font-size:12px}
+  table.cmp th,table.cmp td{padding:9px 7px}
+  table.cmp td:first-child{font-size:11px;white-space:normal;max-width:74px}
+  table.cmp img{height:56px}
+  table.cmp .cn{font-size:12px}
+}
 /* faq */
 .faq{border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
@@ -1081,4 +1090,4 @@ paintCart();
 render();
 </script>
 </body>
-                   </html>
+  </html>
