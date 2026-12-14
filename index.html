@@ -662,9 +662,6 @@ function product(id){
   <section class="wrap pdp">
     <div>
       <div class="pdp-stage" id="pdpStage"><img src="${IMG[p.hero]}" alt="${p.name}" id="pdpImg"></div>
-      <div class="spec-grid">
-        ${p.specs.map(s => `<div class="spec"><span>${s[0]}</span><b><bdi dir="auto">${s[1]}</bdi></b></div>`).join('')}
-      </div>
     </div>
     <div>
       <div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/shop">المتجر</a> / <span>${p.name}</span></div>
@@ -703,6 +700,9 @@ function product(id){
         <li>${ICO.shield} ضمان محلي سنتين</li>
         <li>${ICO.card} دفع عند الاستلام أو بالبطاقة</li>
       </ul>
+      <div class="spec-grid">
+        ${p.specs.map(s => `<div class="spec"><span>${s[0]}</span><b><bdi dir="auto">${s[1]}</bdi></b></div>`).join('')}
+      </div>
     </div>
   </section>
 
@@ -1079,4 +1079,4 @@ paintCart();
 render();
 </script>
 </body>
-</html>
+  </html>
