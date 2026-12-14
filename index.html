@@ -1124,7 +1124,11 @@ document.addEventListener('submit', e => {
   app.innerHTML = orderDone();
   window.scrollTo(0, 0);
   setActive('');
-  { const _bb = $('#buyBar'); if (_bb) _bb.classList.toggle('on', window.scrollY > 620); }
+  { const _bb = $('#buyBar'), _add = $('#pdpAdd');
+    if (_bb && _add && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => _bb.classList.toggle('on', !es[0].isIntersecting), { threshold: 0 });
+      io.observe(_add);
+    } }
 });
 
 window.addEventListener('hashchange', render);
